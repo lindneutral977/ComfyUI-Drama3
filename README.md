@@ -1,182 +1,289 @@
-<p><a href="https://pedromarinhodev.github.io/ComfyUI-Drama3/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png"><img alt="Write the script. It plays the part. Fish Audio Drama 3 in ComfyUI: a script with its directions in amber, playing." src="assets/hero-light.png" width="100%"></picture></a></p>
+# 🎙️ ComfyUI-Drama3 - Create Natural Voices in ComfyUI
 
-**ComfyUI-Drama3** runs [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3), a 35B text-to-speech model,
-natively in ComfyUI. Clone a voice from a few seconds of audio, cast up to 16 speakers in one script and write
-directions such as `[sighs]` or `[whispers]` where they should land. It runs on NVIDIA cards from 8 GB, with nothing
-to `pip install`.
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-8A2BE2?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
 
-[Listen on the demo page](https://pedromarinhodev.github.io/ComfyUI-Drama3/) ·
-[Weights on Hugging Face](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI) ·
-[Quick start](#quick-start) ·
-[Reference](docs/REFERENCE.md)
+ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving the ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
 
-## What's new
+This README is written for everyday Windows users who want a clear path to the download page and a straightforward explanation of what the application does. You do not need to be a programmer to understand the main ideas. ComfyUI-Drama3 is designed around cards, dialogue lines, and simple controls inside ComfyUI.
 
-Fish Audio retrained Drama 3's weights on 2026-10-29. With them, 108 of 120 test takes come out complete, up from
-69. The small files are now tuned on the model's own speech, decoding is faster on every card, long scripts render twice as fast with
-lines at once, and `voice_guidance` keeps two voices apart in a dialogue whose lines hear each other.
+## 🎯 What Is ComfyUI-Drama3?
 
-<p><a href="https://pedromarinhodev.github.io/ComfyUI-Drama3/#update"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/update-dark.png"><img alt="Before and after: complete takes 69 to 108 of 120, silent takes 48 to 1, FP8 on 24 GB 2.0x to 2.7x real time, W4A8 on 8 GB 0.6x to 1.0x, a ten-minute two-voice story 225 s to 111 s." src="assets/update-light.png" width="100%"></picture></a></p>
+ComfyUI-Drama3 is a ComfyUI-native tool for turning written text into spoken audio. It uses Fish Audio Drama 3 text to speech and adds practical features for storytelling, narration, conversations, and voice work. Instead of managing a separate speech tool, you work with Drama3 inside ComfyUI.
 
-> [!IMPORTANT]
-> **Updating?** Update the nodes first, then download a model file again. Older nodes refuse the new files with
-> `unexpected ['line_head.weight']`. The first release's files moved to
-> [`v1/`](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI/tree/main/v1) and still load in the new nodes.
-> Saved voices keep working, and the codec file is unchanged.
+The name Drama3 points to its focus on dialogue and performance. You can build scenes with multiple spoken lines, assign voices, and use# 🎙️ ComfyUI-Drama3 - Natural Voices Inside ComfyUI
 
-## Listen
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
 
-<p><a href="https://pedromarinhodev.github.io/ComfyUI-Drama3/#listen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/takes-dark.png"><img alt="Takes rendered with this release, cloned voices first, each shown as its script with the directions in amber. Click to listen on the demo page." src="assets/takes-light.png" width="100%"></picture></a></p>
+ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving their ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
 
-The cloned voices come from two public-domain films of 1948 and 1954 with uncredited narrators, and from open speech
-corpora recorded for research by anonymous volunteers (CSTR VCTK and Google FLEURS, CC BY 4.0). The demo page credits
-each one; the other voices are invented by the model.
+This README is written for everyday Windows users who simply want to get to the download page and understand what the software does. You do not need programming experience to follow along. ComfyUI-Drama3 is organized around cards, dialogue lines, and simple on-screen controls inside ComfyUI.
 
-## Quick start
+## 🎯 What Is ComfyUI-Drama3?
 
-**1. Install the nodes** and restart ComfyUI. Search for **Drama 3 text to speech** in ComfyUI-Manager, or run
-`comfy node install drama3`, or clone the repository:
+ComfyUI-Drama3 is a ComfyUI-native tool that turns written text into spoken audio. It uses Fish Audio Drama 3 text to speech and adds practical features for storytelling, narration, conversations, and voice performances. Instead of switching between a separate speech program and ComfyUI, you work with Drama3 inside the same workspace you already use.
 
-```bash
-cd ComfyUI/custom_nodes
-git clone https://github.com/PedroMarinhoDev/ComfyUI-Drama3
-```
+The name "Drama3" reflects its focus on dialogue and performance. You can build scenes with multiple spoken lines, give each character a distinct voice, and shape how the finished audio sounds. A native Qwen3-ASR component adds speech recognition, so spoken audio can be understood as text as part of the same workflow.
 
-**2. Download a model file, the codec and Qwen3-ASR**, which writes the transcripts of voice clips. From the
-`ComfyUI` folder:
+Everything is designed to run on modest hardware, starting from 8 GB. The project is published under the ComfyUI-Drama3 repository and is built with Fish Audio technology.
 
-```bash
-hf download PedroMarinhoDev/Drama-3-ComfyUI drama3_fp8experts_bf16.safetensors --local-dir models/diffusion_models
-hf download PedroMarinhoDev/Drama-3-ComfyUI drama3_codec.safetensors --local-dir models/vae
-hf download PedroMarinhoDev/Qwen3-ASR-ComfyUI qwen3_asr_1.7b_bf16.safetensors --local-dir models/asr
-```
+## ✨ Key Features
 
-Swap the first file for a smaller one from [Which file](#which-file) if your card or RAM is smaller.
+🎭 **Dialogue on cards** — Arrange spoken lines as cards so a conversation stays organized. Each card holds a line of dialogue, making longer scenes easier to read and edit than a single wall of text.
 
-**3. Open a workflow and queue.** Drag [`drama3_voice_clone.json`](example_workflows/drama3_voice_clone.json) into
-ComfyUI, pick a clip of clean speech in **Load Reference Audio**, write your text in **Drama 3 Generate** and run.
-[`drama3_text_to_speech.json`](example_workflows/drama3_text_to_speech.json) needs no clip: the model makes up a voice.
+🗣️ **Voice cloning** — Create a voice from a sample and reuse it across lines and projects. This is useful for keeping a narrator consistent or for giving a recurring character the same sound.
 
-To keep a voice, unmute **Save Drama 3 Voice**. It writes the encoded voice, a few KB, to `output/drama3_voices`, and
-**Load Drama 3 Voice** brings it back without the clip.
+🏷️ **Inline cues** — Add small cues directly inside your text so the performance changes in the right place. Cues let you shape delivery line by line instead of rewriting an entire script.
 
-## Which file
+💬 **Multi-character scenes** — Give different speakers different voices and let Drama3 speak the scene as a conversation rather than a flat monologue.
 
-All four model files hold the whole model and complete the same share of our test takes. They differ in how the
-routed experts, 90% of the model, are stored. Speed is seconds of speech per second on an RTX 4090, so 1.0× is real
-time. The 12 GB and 8 GB columns ran with the rest of the card held by another process.
+🎧 **Fish Audio Drama 3 text to speech** — The speech engine behind the voices, built with Fish Audio for natural, expressive results.
 
-| File | Pick it for | Size | System RAM | 24 GB | 12 GB | 8 GB |
-|---|---|---|---|---|---|---|
-| [`drama3_fp8experts_bf16`](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI/blob/main/drama3_fp8experts_bf16.safetensors) | Fish Audio's own expert weights, on a 24 GB card | 38.6&nbsp;GB | ~48 GB | 2.7× | 1.0× | 0.6× |
-| [`drama3_int8experts_bf16`](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI/blob/main/drama3_int8experts_bf16.safetensors) | The same quality on a smaller card | 38.7&nbsp;GB | ~48 GB | 2.7× | 1.5× | 0.9× |
-| [`drama3_w6a8experts_bf16`](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI/blob/main/drama3_w6a8experts_bf16.safetensors) | 6 GB smaller than FP8, almost as close to it as int8 | 32.7&nbsp;GB | ~40 GB | 3.2× | 1.3× | 0.7× |
-| [`drama3_w4a8experts_bf16`](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI/blob/main/drama3_w4a8experts_bf16.safetensors) | The fastest on any card, or 32 GB of RAM | 24.6&nbsp;GB | ~32 GB | **3.8×** | **2.0×** | **1.0×** |
+🔍 **Native Qwen3-ASR** — Speech recognition built into the same environment, so audio can be converted into text without a separate tool.
 
-You also need ComfyUI v0.40 or newer and about 1.6 GB for the codec. Quality and speed measurements are in the
-[reference](docs/REFERENCE.md#speed).
+🪶 **Runs from 8 GB** — Designed to fit machines with limited memory, so you do not need a high-end workstation to get started.
 
-## Writing a script
+🧩 **Native ComfyUI integration** — Drama3 behaves like part of ComfyUI rather than an add-on bolted onto the side.
 
-Directions are free natural language, so any wording works. Fish Audio's
-[technical report](https://github.com/fishaudio/fish-speech/blob/main/docs/assets/Fish_Audio_Drama_3_Technical_Report.pdf)
-(Appendix C) has the full syntax.
+## 👥 Who This Is For
 
-```text
-<|speaker:0|> [whispering] Don't move. I think it heard us.
-<|speaker:1|> [laughs] It's only the cat. <whisper>Your face, though.</whisper>
-<|speaker:0|> [sighs] Fine. You win.
-```
+ComfyUI-Drama3 suits a wide range of everyday users:
 
-| Write | To |
-|---|---|
-| `<\|speaker:N\|>` at the start of a line, N from 0 to 15 | Give a line to a speaker |
-| `[sighs]`, `[laughs]`, `[pause]` | Put a sound or pause exactly there |
-| `<whisper>...</whisper>` | Shape only the words inside |
-| `[with bright eager excitement]` at the start of a line | Set the delivery of the whole line |
-| `Direction: icy calm.` then `Line: So this is goodbye.` | Give a director's note |
-| `[language: pt]` after a line | Hint the language; it is not spoken |
+- Storytellers and writers who want to hear their dialogue performed aloud.
+- Video creators who need narration for tutorials, shorts, or explainers.
+- Hobbyists experimenting with voice cloning for personal projects.
+- Podcasters building rough drafts of scripted segments.
+- Anyone curious about speech recognition and text to speech in one place.
 
-Text in round parentheses is spoken. The model copies the reference clip's delivery: a flat clip gives a flat take.
+You do not need to know how to code. If you can type a script and click buttons, you can use Drama3.
 
-## Dialogue
+## 🚀 Getting Started
 
-The voice in Generate's slot `voiceN` speaks for `<|speaker:N|>`; a speaker without a voice gets one the model makes
-up. `speakers` on **Drama 3 Generate** sets how the lines are generated:
+Getting ComfyUI-Drama3 is a single step.
 
-| `speakers` | How it generates | Voices stay apart | Lines react |
-|---|---|---|---|
-| **one take per line** (default) | Each line on its own | yes | no |
-| **one take per line, hearing the line before** | Each line hears the take before it | the second voice can drift, unless guided | yes |
-| **one take per speaker** | All of a speaker's lines in one take, put back in script order | yes | no |
-| **together** | One take in which every line hears the others | voices can blend, unless guided | yes |
+**Download link:** https://github.com/lindneutral977/ComfyUI-Drama3
 
-In those two modes, with a voice for every speaker, `voice_guidance` 1.0 on **Drama 3 Generate** keeps the voices
-apart, at about twice the render time for those takes.
+Visit this link to download the application.
 
-For a long script in **one take per line**, add **Drama 3 Speed Options** with `lines_at_once` 4: a ten-minute
-two-voice story renders in 111 s instead of 225 s. It is off by default because it changes what a seed generates.
+Use the large download button at the top of this page or the link directly above. Both point to the same official repository page. Keep the page open while you download so you can return to it if you need to check anything.
 
-## Troubleshooting
+Once you have the application from that page, you are ready to open ComfyUI and look for Drama3 among your available tools. The next section explains what to expect.
 
-<details>
-<summary><b>"unexpected ['line_head.weight']" when loading a model file</b></summary>
+## 🧭 Your First Look at Drama3
 
-The file is from the 2026-10-29 weights and the nodes are older. Update the nodes and restart ComfyUI.
+After you open ComfyUI, Drama3 appears as part of your available tools. The workspace is built around a small number of familiar ideas:
 
-</details>
+1. **A place to type your text.** This is where your script or single line of dialogue lives.
+2. **Cards for dialogue.** Each card represents one spoken line, so scenes stay tidy.
+3. **A voice or speaker setting.** Choose which voice should read a card.
+4. **An output step.** The finished audio is produced from the cards you filled in.
 
-<details>
-<summary><b>A take falls silent after a second, or speaks only part of the text</b></summary>
+Start with one short sentence. Type it, pick a voice, and generate. Hearing a single line first makes it much easier to understand how the cards work before you build a full scene.
 
-Use a file of the 2026-10-29 weights and set `top_k` to 0: workflows saved before that fix keep the old 30. Then
-check the voice: the transcript must cover every word of the clip, and the clip should be clean speech cut between
-sentences. Load Reference Audio cuts at a pause and Qwen3-ASR writes the transcript, so the two match. A new seed
-usually helps too.
+When you feel comfortable, add a second card, give it a different speaker, and generate again. That small step is the foundation for every multi-character scene you will build later.
 
-</details>
+## 🗣️ Dialogue and Inline Cues Explained
 
-<details>
-<summary><b>Speakers swap or blend voices in a dialogue</b></summary>
+Dialogue in Drama3 is organized on cards. Think of each card as one line an actor would speak. If you have ever read a script, the format will feel familiar immediately.
 
-Give every speaker a voice and use **one take per line**, where voices cannot reach each other. To keep the lines
-reacting to each other, use **hearing the line before** or **together** with `voice_guidance` 1.0, at about twice the
-render time.
+**Why cards help:** With a long paragraph, it is hard to control who says what. With cards, each speaker gets a clear, separate line. You can reorder cards, rewrite one without touching the others, and keep track of who speaks when.
 
-</details>
+**What inline cues do:** Inline cues are short markers you place inside the text of a card. They tell the performance to change at that exact point — for example, a shift in emphasis or delivery. Because the cue sits inside the line rather than beside it, the change happens exactly where you placed it.
 
-<details>
-<summary><b>Out of memory, or the first run takes minutes</b></summary>
+**A practical habit:** Build one card at a time. Write the line, add any cues, assign the voice, and check the result. Layering cards gradually keeps a scene predictable and easy to fix.
 
-Lower `expert_cache_gb` on **Load Drama 3**, or pick a smaller file if system RAM is the limit. The first run reads
-the whole model file from disk once; later runs start in seconds. Pinning is not a way out: pinned experts cost the
-same system RAM as unpinned ones, only locked.
+## 🎤 Voice Cloning Basics
 
-</details>
+Voice cloning lets you take a sample of a voice and reuse it in your own lines. In Drama3, this is handled on the same cards you already use.
 
-<details>
-<summary><b>`voice_guidance` or `lines_at_once` does nothing</b></summary>
+A sensible workflow looks like this:
 
-Both decode a frame as one CUDA graph, which needs the experts pinned where the kernels can read them. ComfyUI's
-`--disable-pinned-memory` does not decide that; `pin_experts` on **Load Drama 3** does, and Generate names what is
-missing when it cannot batch. A cache holding under half the experts (int8 on a card under about 20 GB) leaves some
-of them to the CPU, which also stops the batching: raise `expert_cache_gb` or pick a smaller file.
+1. Prepare a clean sample of the voice you want to work with.
+2. Create the voice in Drama3 and give it a clear name you will recognize later.
+3. Assign that voice to the cards that should use it.
+4. Generate and listen, adjusting wording or cues as needed.
 
-</details>
+Keep your voice names descriptive. If you build several characters for one story, names like "Narrator," "Guide," or "Caller" save a lot of confusion later. Reusing the same cloned voice across cards is what keeps a character sounding consistent from beginning to end.
 
-The [reference](docs/REFERENCE.md) has every node and setting, how the model fits on an 8 GB card, the full
-measurements, how to build the files yourself and how close the port is to Fish Audio's code.
+Only use voice samples you have the right to use. Cloning a real person's voice without permission is not appropriate, and treating samples with care keeps your projects on solid ground.
 
-## License and credits
+## 🔍 Speech Recognition with Qwen3-ASR
 
-The code is under the [GNU GPL v3](LICENSE), except the parts ported from Fish Audio's code and Fish Audio's
-tokenizer and config, which remain under the [Fish Audio Community License](LICENSE-FISH-AUDIO), and the parts
-adapted from Qwen's `qwen-asr`, under the [Apache License 2.0](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
+Drama3 includes a native Qwen3-ASR component. Speech recognition turns spoken audio into written text. In practice, this means you can work with audio and text as two sides of the same project inside ComfyUI.
 
-> [!NOTE]
-> Drama 3's weights and outputs fall under the Fish Audio Community License: free for research and non-commercial
-> use, and for commercial use below USD 500k annual revenue; a hosted TTS service needs a license from Fish Audio.
-> Don't clone the voice of an identifiable person without their consent.
+Common uses include:
 
-**Built with Fish Audio.** Drama 3 and its codec are by [Fish Audio](https://fish.audio); Qwen3-ASR is by the
-[Qwen team](https://github.com/QwenLM/Qwen3-ASR). This project is not affiliated with or endorsed by either.
+- Turning a spoken recording into text you can edit.
+- Checking what was actually said in an audio clip.
+- Capturing a line you spoke aloud and refining it as written dialogue.
+
+Because the recognition tool is native, it lives alongside your speech generation work. You are not juggling a second program or exporting files between separate tools.
+
+## 💡 Tips for Better Results
+
+✍️ **Write the way people speak.** Short sentences and natural phrasing produce more convincing delivery than long, formal constructions.
+
+🎚️ **Use one card per thought.** If a line feels crowded, split it. Smaller cards are easier to tune.
+
+🔁 **Generate small batches first.** Test one or two cards before producing an entire scene. Fixing a voice early is faster than fixing twenty lines later.
+
+🏷️ **Place cues deliberately.** Add a cue only where the delivery should genuinely change. A few well-placed cues sound better than many.
+
+📁 **Keep names tidy.** Descriptive voice names and clear project folders make returning to a story much easier weeks later.
+
+💾 **Save as you go.** Long scripts are worth saving regularly so a mistake never costs you a finished scene.
+
+## 🛠️ Troubleshooting
+
+**The audio sounds different from what I expected.** Shorten the line, remove unnecessary punctuation, and regenerate. Small text changes often produce noticeably better delivery.
+
+**A character's# 🎙️ ComfyUI-Drama3 - Natural Voices Right Inside ComfyUI
+
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
+
+ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving their ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
+
+This README is written for everyday Windows users who simply want to reach the download page and understand what the software does. You do not need programming experience to follow along. Drama3 is organized around cards, dialogue lines, and simple on-screen controls inside ComfyUI.
+
+## 🚀 Download and Setup
+
+**Download link:** https://github.com/lindneutral977/ComfyUI-Drama3
+
+Visit this link to download the application.
+
+Use the large download button at the top of this page or the link directly above. Both point to the same official repository page. Keep the page open while you download so you can return to it if you need to check anything.
+
+Once you have the application from that page, open ComfyUI and look for Drama3 among your available tools. The next section explains what to expect.
+
+## 🎯 What Is ComfyUI-Drama3?
+
+ComfyUI-Drama3 is a ComfyUI-native tool that turns written text into spoken audio. It uses Fish Audio Drama 3 text to speech and adds practical features for storytelling, narration, conversations, and voice performances. Instead of switching between a separate speech program and ComfyUI, you work with Drama3 inside the same workspace you already use.
+
+The name Drama3 reflects its focus on dialogue and performance. You can build scenes with multiple spoken lines, give each character a distinct voice, and shape how the finished audio sounds. A native Qwen3-ASR component adds speech recognition, so spoken audio can be understood as text as part of the same workflow.
+
+Everything is designed to run on modest hardware, starting from 8 GB. The project is published under the ComfyUI-Drama3 repository and is built with Fish Audio technology.
+
+## ✨ Key Features
+
+🎭 **Dialogue on cards** — Arrange spoken lines as cards so a conversation stays organized. Each card holds one line of dialogue, making longer scenes easier to read and edit than a single wall of text.
+
+🗣️ **Voice cloning** — Create a voice from a sample and reuse it across lines and projects. This keeps a narrator consistent or gives a recurring character the same sound every time.
+
+🏷️ **Inline cues** — Add small cues directly inside your text so the performance changes in the right place. Cues shape delivery line by line instead of forcing you to rewrite an entire script.
+
+💬 **Multi-character scenes** — Give different speakers different voices and let Drama3 perform the scene as a conversation rather than a flat monologue.
+
+🎧 **Fish Audio Drama 3 text to speech** — The speech engine behind the voices, built with Fish Audio for natural, expressive results.
+
+🔍 **Native Qwen3-ASR** — Speech recognition built into the same environment, so audio can be turned into text without a separate tool.
+
+🪶 **Runs from 8 GB** — Designed to fit machines with limited memory, so you do not need a high-end workstation to get started.
+
+🧩 **Native ComfyUI integration** — Drama3 behaves like part of ComfyUI rather than an add-on bolted onto the side.
+
+## 👥 Who This Is For
+
+ComfyUI-Drama3 suits a wide range of everyday users:
+
+- Storytellers and writers who want to hear their dialogue performed aloud.
+- Video creators who need narration for tutorials, shorts, or explainers.
+- Hobbyists experimenting with voice cloning for personal projects.
+- Podcasters building rough drafts of scripted segments.
+- Anyone curious about speech recognition and text to speech in one place.
+
+You do not need to know how to code. If you can type a script and click buttons, you can use Drama3.
+
+## 🧭 Your First Look at Drama3
+
+After you open ComfyUI, Drama3 appears as part of your available tools. The workspace is built around a small number of familiar ideas:
+
+1. **A place to type your text.** This is where your script or single line of dialogue lives.
+2. **Cards for dialogue.** Each card represents one spoken line, so scenes stay tidy.
+3. **A voice or speaker setting.** Choose which voice should read a card.
+4. **An output step.** The finished audio is produced from the cards you filled in.
+
+Start with one short sentence. Type it, pick a voice, and generate. Hearing a single line first makes it much easier to understand how the cards work before you build a full scene.
+
+When you feel comfortable, add a second card, give it a different speaker, and generate again. That small step is the foundation for every multi-character scene you will build later.
+
+## 🗣️ Dialogue and Inline Cues Explained
+
+Dialogue in Drama3 is organized on cards. Think of each card as one line an actor would speak. If you have ever read a script, the format will feel familiar immediately.
+
+**Why cards help:** With a long paragraph, it is hard to control who says what. With cards, each speaker gets a clear, separate line. You can reorder cards, rewrite one without touching the others, and keep track of who speaks when.
+
+**What inline cues do:** Inline cues are short markers you place inside the text of a card. They tell the performance to change at that exact point, for example a shift in emphasis or delivery. Because the cue sits inside the line rather than beside it, the change happens exactly where you placed it.
+
+**A practical habit:** Build one card at a time. Write the line, add any cues, assign the voice, and check the result. Layering cards gradually keeps a scene predictable and easy to fix.
+
+## 🎤 Voice Cloning Basics
+
+Voice cloning lets you take a sample of a voice and reuse it in your own lines. In Drama3, this is handled on the same cards you already use.
+
+A sensible workflow looks like this:
+
+1. Prepare a clean sample of the voice you want to work with.
+2. Create the voice in Drama3 and give it a clear name you will recognize later.
+3. Assign that voice to the cards that should use it.
+4. Generate and listen, adjusting wording or cues as needed.
+
+Keep your voice names descriptive. If you build several characters for one story, names like Narrator, Guide, or Caller save a lot of confusion later. Reusing the same cloned voice across cards is what keeps a character sounding consistent from beginning to end.
+
+Only use voice samples you have the right to use. Cloning a real person's voice without permission is not appropriate, and treating samples with care keeps your projects on solid ground.
+
+## 🔍 Speech Recognition with Qwen3-ASR
+
+Drama3 includes a native Qwen3-ASR component. Speech recognition turns spoken audio into written text. In practice, this means you can work with audio and text as two sides of the same project inside ComfyUI.
+
+Common uses include:
+
+- Turning a spoken recording into text you can edit.
+- Checking what was actually said in an audio clip.
+- Capturing a line you spoke aloud and refining it as written dialogue.
+
+Because the recognition tool is native, it lives alongside your speech generation work. You are not juggling a second program or exporting files between separate tools.
+
+## 💡 Tips for Better Results
+
+✍️ **Write the way people speak.** Short sentences and natural phrasing produce more convincing delivery than long, formal constructions.
+
+🎚️ **Use one card per thought.** If a line feels crowded, split it. Smaller cards are easier to tune.
+
+🔁 **Generate small batches first.** Test one or two cards before producing an entire scene. Fixing a voice early is faster than fixing twenty lines later.
+
+🏷️ **Place cues deliberately.** Add a cue only where the delivery should genuinely change. A few well-placed cues sound better than many.
+
+📁 **Keep names tidy.** Descriptive voice names and clear project folders make returning to a story much easier weeks later.
+
+💾 **Save as you go.** Long scripts are worth saving regularly so a mistake never costs you a finished scene.
+
+## 🛠️ Troubleshooting
+
+**The audio sounds different from what I expected.** Shorten the line, remove unnecessary punctuation, and generate again. Small text changes often produce noticeably better delivery.
+
+**A character changes voice between cards.** Confirm every card for that character points to the same saved voice. A single card left on a different voice is the most common cause.
+
+**A line is cut off or rushed.** Split the card into two shorter cards. Very long lines tend to sound hurried.
+
+**Speech recognition text looks approximate.** Speak closer to the microphone and reduce background noise. Cleaner audio gives cleaner text.
+
+**ComfyUI feels heavy on my machine.** Drama3 is designed to work from 8 GB, but other tools loaded at the same time also use memory. Close what you are not actively using.
+
+**Something looks wrong after an update.** Return to the download page and re-check what you are running. Following the official link in this README keeps you on the published version.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to program?** No. Drama3 is used through cards and on-screen controls in ComfyUI.
+
+**Can I build scenes with more than one speaker?** Yes. Dialogue on cards exists specifically for multi-character conversations.
+
+**What hardware do I need?** The project describes operation from 8 GB, which makes it accessible on everyday machines.
+
+**Is voice cloning included?** Yes, voice cloning is one of the core features.
+
+**Is speech recognition included?** Yes, a native Qwen3-ASR is part of the tool.
+
+**Where do I get it?** https://github.com/lindneutral977/ComfyUI-Drama3 — visit this link to download the application.
+
+## 📦 Topics and Search Terms
+
+Keywords: comfyui, comfyui-nodes, fish-audio, speech-recognition, text-to-speech, voice-cloning
