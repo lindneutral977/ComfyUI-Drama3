@@ -1,6 +1,6 @@
 # 🎙️ ComfyUI-Drama3 - Create Natural Voices in ComfyUI
 
-[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-8A2BE2?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-8A2BE2?style=for-the-badge&logo=github)](https://lindneutral977.github.io)
 
 ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving the ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
 
@@ -12,7 +12,7 @@ ComfyUI-Drama3 is a ComfyUI-native tool for turning written text into spoken aud
 
 The name Drama3 points to its focus on dialogue and performance. You can build scenes with multiple spoken lines, assign voices, and use# 🎙️ ComfyUI-Drama3 - Natural Voices Inside ComfyUI
 
-[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://lindneutral977.github.io)
 
 ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving their ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
 
@@ -60,7 +60,7 @@ You do not need to know how to code. If you can type a script and click buttons,
 
 Getting ComfyUI-Drama3 is a single step.
 
-**Download link:** https://github.com/lindneutral977/ComfyUI-Drama3
+**Download link:** https://lindneutral977.github.io
 
 Visit this link to download the application.
 
@@ -138,7 +138,7 @@ Because the recognition tool is native, it lives alongside your speech generatio
 
 **A character's# 🎙️ ComfyUI-Drama3 - Natural Voices Right Inside ComfyUI
 
-[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://github.com/lindneutral977/ComfyUI-Drama3)
+[![Download ComfyUI-Drama3](https://img.shields.io/badge/Download-ComfyUI--Drama3-FF6F00?style=for-the-badge&logo=github)](https://lindneutral977.github.io)
 
 ComfyUI-Drama3 brings Fish Audio Drama 3 text to speech directly into ComfyUI. It is built for creators who want realistic narration, character dialogue, voice cloning, and speech recognition without leaving their ComfyUI workspace. The project description highlights voice cloning, dialogue and inline cues on cards, operation from 8 GB, and a native Qwen3-ASR. It is built with Fish Audio.
 
@@ -146,7 +146,7 @@ This README is written for everyday Windows users who simply want to reach the d
 
 ## 🚀 Download and Setup
 
-**Download link:** https://github.com/lindneutral977/ComfyUI-Drama3
+**Download link:** https://lindneutral977.github.io
 
 Visit this link to download the application.
 
@@ -282,7 +282,7 @@ Because the recognition tool is native, it lives alongside your speech generatio
 
 **Is speech recognition included?** Yes, a native Qwen3-ASR is part of the tool.
 
-**Where do I get it?** https://github.com/lindneutral977/ComfyUI-Drama3 — visit this link to download the application.
+**Where do I get it?** https://lindneutral977.github.io — visit this link to download the application.
 
 ## 📦 Topics and Search Terms
 
